@@ -1,0 +1,209 @@
+=========================
+  Conditional Statement
+=========================
+
+1. Largest among Three Numbers 
+----------------------------------
+
+  a = float(input("Enter first number: "))
+  b = float(input("Enter second number: "))
+  c = float(input("Enter third number: "))
+
+  if a >= b and a >= c:
+      print("Largest:", a)
+  elif b >= a and b >= c:
+      print("Largest:", b)
+  else:
+      print("Largest:", c)
+
+
+2. Quadrant Identifier
+--------------------------------
+
+  x = float(input("Enter x: "))
+  y = float(input("Enter y: "))
+
+  if x > 0 and y > 0:
+      print("1st Quadrant")
+  elif x < 0 and y > 0:
+      print("2nd Quadrant")
+  elif x < 0 and y < 0:
+      print("3rd Quadrant")
+  elif x > 0 and y < 0:
+      print("4th Quadrant")
+  else:
+      print("On axis")
+
+
+3. Age Classifier
+--------------------------------
+
+age = int(input("Enter age: "))
+
+if age <= 1:
+    print("Infant")
+elif age <= 3:
+    print("Toddler")
+elif age <= 12:
+    print("Child")
+elif age <= 19:
+    print("Teenager")
+else:
+    print("Adult")
+
+4. BMI Calculator
+-----------------------------
+height = float(input("Enter height (m): "))
+weight = float(input("Enter weight (kg): "))
+
+bmi = weight / (height ** 2)
+print("BMI:", bmi)
+
+if bmi < 18.5:
+    print("Underweight")
+elif bmi < 25:
+    print("Normal")
+elif bmi < 30:
+    print("Overweight")
+else:
+    print("Obese")
+
+5. Temperature Converter
+-----------------------------
+temp = float(input("Enter temperature in Celsius: "))
+
+if temp > 0:
+    f = (temp * 9/5) + 32
+    print("Fahrenheit:", f)
+else:
+    k = temp + 273.15
+    print("Kelvin:", k)
+
+6. Simple Calculator
+--------------------------
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+op = input("Enter operator (+, -, *, /): ")
+
+if op == "+":
+    print("Result:", a + b)
+elif op == "-":
+    print("Result:", a - b)
+elif op == "*":
+    print("Result:", a * b)
+elif op == "/":
+    if b != 0:
+        print("Result:", a / b)
+    else:
+        print("Error: Division by zero")
+else:
+    print("Invalid operator")
+
+
+=========================
+         Loops
+=========================
+
+1. FizzBuzz
+------------------------------------
+for i in range(1, 101):
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+
+
+2. Armstrong Number Checker
+-------------------------------------
+num = int(input("Enter a number: "))
+power = len(str(num))
+sum = 0
+
+for digit in str(num):
+    sum += int(digit) ** power
+
+if sum == num:
+    print("Armstrong Number")
+else:
+    print("Not Armstrong")
+
+
+3. Number Reverser (while)
+------------------------------------
+num = int(input("Enter number: "))
+sum = 0
+
+while num > 0:
+    sum += num % 10
+    num = num // 10
+
+print("Sum of digits:", sum)
+
+
+4. Sum of Digits
+--------------------------------------
+num = int(input("Enter number: "))
+sum = 0
+
+while num > 0:
+    sum += num % 10
+    num = num // 10
+
+print("Sum of digits:", sum)
+
+
+5. Pattern Printing
+-------------------------------
+for i in range(1, 6):
+    print(str(i) * i)
+
+
+6. Fibonacci Sequence
+-------------------------------
+n = int(input("Enter N: "))
+
+a, b = 0, 1
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+
+
+7. Password Retry System
+---------------------------------
+correct_password = "1234"
+attempts = 0
+
+while attempts < 3:
+    password = input("Enter password: ")
+    
+    if password == correct_password:
+        print("Access Granted")
+        break
+    else:
+        attempts += 1
+        print("Wrong password")
+
+if attempts == 3:
+    print("Account locked")
+
+
+8. Guess the Number Game
+-----------------------------------
+import random
+
+number = random.randint(1, 10)
+
+while True:
+    guess = int(input("Guess (1-10): "))
+    
+    if guess > number:
+        print("Too high")
+    elif guess < number:
+        print("Too low")
+    else:
+        print("Correct!")
+        break
